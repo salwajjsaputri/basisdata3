@@ -1,0 +1,45 @@
+-- =============================================
+-- Tugas Modul 3/4 - Perintah DML
+-- Nama File: TugasModul3_DBMS_2505060051.sql
+-- NPM: 2505060051
+-- =============================================
+
+-- 1. Membuat Database dan Tabel
+CREATE DATABASE IF NOT EXISTS praktikum_dml;
+USE praktikum_dml;
+
+CREATE TABLE mahasiswa (
+    NPM CHAR(5) NOT NULL,
+    Nama VARCHAR(25) NOT NULL,
+    `Tempat Lahir` VARCHAR(30) NOT NULL,
+    `Tanggal Lahir` DATE NOT NULL,
+    `Jenis Kelamin` ENUM('L', 'P') NOT NULL,
+    No_Hp VARCHAR(25) NOT NULL,
+    PRIMARY KEY (NPM)
+);
+
+-- 2. Mengisi Data (6 data untuk cadangan)
+INSERT INTO mahasiswa (NPM, Nama, `Tempat Lahir`, `Tanggal Lahir`, `Jenis Kelamin`, No_Hp) VALUES
+('21001', 'Ahmad Fauzi', 'Jakarta', '2003-05-12', 'L', '081234567890'),
+('21002', 'Siti Nurhaliza', 'Bandung', '2003-08-23', 'P', '082345678901'),
+('21003', 'Budi Santoso', 'Surabaya', '2003-02-15', 'L', '083456789012'),
+('21004', 'Dewi Lestari', 'Yogyakarta', '2004-01-07', 'P', '084567890123'),
+('21005', 'Rizky Aditya', 'Semarang', '2003-11-30', 'L', '085678901234'),
+('21006', 'Citra Kirana', 'Medan', '2004-04-18', 'P', '086789012345');
+
+-- 3. Mengubah Nama Depan pada Data ke-3 (NPM = '21003')
+UPDATE mahasiswa 
+SET Nama = 'Budi Prasetyo' 
+WHERE NPM = '21003';
+
+-- 4. Menghapus Data ke-4 (NPM = '21004')
+DELETE FROM mahasiswa 
+WHERE NPM = '21004';
+
+-- 5. Menampilkan Semua Data
+SELECT * FROM mahasiswa;
+
+-- 6. Menampilkan Data Mahasiswa Laki-laki
+SELECT NPM, Nama, No_Hp 
+FROM mahasiswa 
+WHERE `Jenis Kelamin` = 'L';
